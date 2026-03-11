@@ -1,0 +1,17 @@
+<!doctype html>
+<html>
+  <head><meta charset="utf-8"><title>Simulation Result</title></head>
+  <body style="font-family: Arial, sans-serif; margin: 40px; max-width: 900px;">
+    <h1>{{ result.incident_name }}</h1>
+    <p><strong>Severity:</strong> {{ result.severity }}</p>
+    <p><strong>Score:</strong> {{ result.score }}</p>
+    <p><strong>Notification guidance:</strong> {{ result.notification_guidance }}</p>
+    <h2>Suggested response steps</h2>
+    <ol>
+      {% for step in result.steps %}
+      <li>{{ step }}</li>
+      {% endfor %}
+    </ol>
+    <p><a href="/">Run another simulation</a></p>
+  </body>
+</html>

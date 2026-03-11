@@ -1,0 +1,33 @@
+<!doctype html>
+<html>
+  <head>
+    <meta charset="utf-8">
+    <title>Privacy Breach Response Simulator</title>
+    <style>
+      body { font-family: Arial, sans-serif; margin: 40px; max-width: 900px; }
+      input, select, textarea { width: 100%; padding: 8px; margin-top: 6px; margin-bottom: 16px; }
+      .card { border: 1px solid #ccc; border-radius: 8px; padding: 20px; }
+    </style>
+  </head>
+  <body>
+    <h1>Privacy Breach Response Simulator</h1>
+    <div class="card">
+      <form method="post" action="/simulate">
+        <label>Incident name</label>
+        <input name="incident_name" required>
+        <label>Affected record count</label>
+        <input name="record_count" type="number" required>
+        <label>Data types involved</label>
+        <input name="data_types" placeholder="email, ssn, health_condition" required>
+        <label>Encrypted at rest?</label>
+        <select name="encrypted">
+          <option value="yes">Yes</option>
+          <option value="no">No</option>
+        </select>
+        <label>Incident summary</label>
+        <textarea name="summary"></textarea>
+        <button type="submit">Run simulation</button>
+      </form>
+    </div>
+  </body>
+</html>
